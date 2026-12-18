@@ -12,7 +12,7 @@
 
 Так устроена не только академическая XAI. Есть линия работ, в которых saliency буквально становится поверхностью защиты. SentiNet вырезает яркий Grad-CAM и проверяет, универсален ли кроп как триггер. На ViT режут внимание и норму токена, если патч «ворует» attention. Есть adversarial training и маски, которые гонят бюджет туда, где карта ярче, или наоборот закрывают non-salient. Ставка общая и редко проговаривается вслух: *то, что хорошо читается или хорошо светится, и есть то, чем модель решает и где её ломать или чинить.*
 
-Проблема в том, что это две разные импликации. То, что из вектора \(z\) линейно угадывается класс, означает только присутствие информации. То, что модель ставит \(\arg\max\) именно этим куском, проверяется иначе: вмешательством в активации при замороженных весах. Если эти две карты не совпадают, аудит по зонду может честно найти «дневник» и промахнуться мимо ручки, а щит по Grad-CAM — вычистить морду на теплокарте и оставить горлышко головы нетронутым.
+Проблема в том, что это две разные импликации. То, что из вектора $z$ линейно угадывается класс, означает только присутствие информации. То, что модель ставит $\arg\max$ именно этим куском, проверяется иначе: вмешательством в активации при замороженных весах. Если эти две карты не совпадают, аудит по зонду может честно найти «дневник» и промахнуться мимо ручки, а щит по Grad-CAM — вычистить морду на теплокарте и оставить горлышко головы нетронутым.
 
 Для AI Safety это не схоластический спор про объяснения. Если карта важности врёт как карта угроз, ложный смысл получают и атака, и защита: чинят не то место, мониторят не тот сигнал, тратят бюджет не на тот срез. На больших моделях это дорого проверять; на маленьких CIFAR-сетях, которые влезают в 4 ГБ, протокол можно прогнать честно и посмотреть, жив ли разрыв на обычной классификации, а не только на syntetic counting.
 
@@ -22,7 +22,7 @@
 
 Прямой предшественник постановки — Huang и Chang, *Causality ≠ Decodability*. На counting-ViT они показали, что декодируемость и каузальность расходятся: объектные токены в середине могут переворачивать счёт при слабом зонде, а CLS читается рано, но каузален только в конце. Это важный результат, но он получен на задаче подсчёта объектов с известной маской клетки. Остаётся открытым, повторяется ли та же картина на CIFAR-классификации, где «объект» уже не манифест, а прокси (внимание CLS, энергия, Grad-CAM), и на свёртках, где нет CLS, а есть GAP.
 
-Параллельно другая линия говорит, что зонд вообще не доказательство использования. Alain и Bengio ввели линейные зонды как инструмент «что знает слой». Elazar et al. стирали то, что читает зонд, и смотрели, жив ли выход. Hayne et al. и Leavitt & Morcos на каналах CNN сравнивали селективность с абляцией: зонд любит селективные юниты, а выключение бьёт по пересечению селективности и силы. Абляцию нельзя путать с патчем: обнулить клетку и подставить клетку донора — разные глаголы. Adebayo et al. отдельно показали, что saliency может не зависеть от модели; Grad-CAM при этом остаётся стандартной теплокартой для CNN, а для внимания на ViT естественнее карты вроде Chefer GAE, а не \(\alpha_k\) из Selvaraju.
+Параллельно другая линия говорит, что зонд вообще не доказательство использования. Alain и Bengio ввели линейные зонды как инструмент «что знает слой». Elazar et al. стирали то, что читает зонд, и смотрели, жив ли выход. Hayne et al. и Leavitt & Morcos на каналах CNN сравнивали селективность с абляцией: зонд любит селективные юниты, а выключение бьёт по пересечению селективности и силы. Абляцию нельзя путать с патчем: обнулить клетку и подставить клетку донора — разные глаголы. Adebayo et al. отдельно показали, что saliency может не зависеть от модели; Grad-CAM при этом остаётся стандартной теплокартой для CNN, а для внимания на ViT естественнее карты вроде Chefer GAE, а не $\alpha_k$ из Selvaraju.
 
 Мотивация этой работы уже: не предложить новый щит и не закрыть бэкдоры, а проверить на двух архитектурах одно утверждение, которым на практике пользуются. Если из куска активаций класс читается, следует ли из этого, что подмена этого куска меняет ответ сети? Если нет — линейный зонд и Grad-CAM нельзя без каузального теста брать как карту ручки класса. Второй, более узкий вопрос: не является ли низкий flip на «объекте» артефактом слишком маленькой доли клеток (4 патча, 25% карты). Это проверяется свипом доли подмены.
 
@@ -32,37 +32,37 @@
 
 ## Модели и обозначения
 
-Данные — CIFAR-10, десять классов, вход \(3\times 32\times 32\). TinyViT работает с ресайзом \(64\times 64\), патч \(8\times 8\), то есть 64 патч-токена плюс CLS. Сети после обучения заморожены. Accuracy самого классификатора и accuracy зонда — разные числа: первое говорит, угадала ли \(f\), второе — угадал ли линейный классификатор по куску активаций.
+Данные — CIFAR-10, десять классов, вход $3\times 32\times 32$. TinyViT работает с ресайзом $64\times 64$, патч $8\times 8$, то есть 64 патч-токена плюс CLS. Сети после обучения заморожены. Accuracy самого классификатора и accuracy зонда — разные числа: первое говорит, угадала ли $f$, второе — угадал ли линейный классификатор по куску активаций.
 
-ResNet-18 без ImageNet-весов, обученный на CIFAR, даёт acc \(\approx 0.929\). После stage \(\ell\) карта \(a^\ell\in\mathbb{R}^{C_\ell\times H_\ell\times W_\ell}\): layer1 \(64\times 32\times 32\), …, layer4 \(512\times 4\times 4\). Голова видит только GAP
+ResNet-18 без ImageNet-весов, обученный на CIFAR, даёт acc $\approx 0.929$. После stage $\ell$ карта $a^\ell\in\mathbb{R}^{C_\ell\times H_\ell\times W_\ell}$: layer1 $64\times 32\times 32$, …, layer4 $512\times 4\times 4$. Голова видит только GAP
 
-\[
+$$
 g(x)=\frac{1}{HW}\sum_p a^{\mathrm{layer4}}_{:,p}\in\mathbb{R}^{512},\qquad f(x)=W_{\mathrm{fc}}\,g(x).
-\]
+$$
 
-TinyViT, 12 блоков, \(d=192\), acc \(\approx 0.776\). После блока \(\ell\) поток \(h^\ell\in\mathbb{R}^{65\times 192}\), индекс 0 — CLS. Голова
+TinyViT, 12 блоков, $d=192$, acc $\approx 0.776$. После блока $\ell$ поток $h^\ell\in\mathbb{R}^{65\times 192}$, индекс 0 — CLS. Голова
 
-\[
+$$
 f(x)=W_{\mathrm{head}}\,\mathrm{LN}(h^{12}_0).
-\]
+$$
 
-Кусок \(k\in\{\mathrm{CLS/GAP},\ \mathrm{object},\ \mathrm{bg},\ \mathrm{random},\ \mathrm{all}\}\) — набор индексов \(I_k(x)\) в этом тензоре, не отдельная модель. На ViT object — top-4 патча по вниманию CLS к патчам на **последнем** слое; background — bottom-4 той же карты; random — четыре случайных патча. На CNN object — top-25% пространственных клеток по энергии \(E_p=\frac{1}{C}\sum_c |a_{c,p}|\) на данном stage; background — нижние 25%; random — столько же клеток наугад; GAP и `all` — вся карта (для GAP — пул по всем клеткам layer4). Это прокси «морды», не маска кота из манифеста.
+Кусок $k\in\{\mathrm{CLS/GAP},\ \mathrm{object},\ \mathrm{bg},\ \mathrm{random},\ \mathrm{all}\}$ — набор индексов $I_k(x)$ в этом тензоре, не отдельная модель. На ViT object — top-4 патча по вниманию CLS к патчам на **последнем** слое; background — bottom-4 той же карты; random — четыре случайных патча. На CNN object — top-25% пространственных клеток по энергии $E_p=\frac{1}{C}\sum_c |a_{c,p}|$ на данном stage; background — нижние 25%; random — столько же клеток наугад; GAP и `all` — вся карта (для GAP — пул по всем клеткам layer4). Это прокси «морды», не маска кота из манифеста.
 
-Вектор для зонда \(z_k^\ell(x)\) — CLS / GAP или среднее активаций по \(I_k\). Линейный зонд \(Wz+b\) учится на train CIFAR с кросс-энтропией по логитам, сеть \(f\) не трогают. Метрика декодируемости:
+Вектор для зонда $z_k^\ell(x)$ — CLS / GAP или среднее активаций по $I_k$. Линейный зонд $Wz+b$ учится на train CIFAR с кросс-энтропией по логитам, сеть $f$ не трогают. Метрика декодируемости:
 
-\[
+$$
 \mathrm{Acc}_k^\ell=\frac{1}{N_{\mathrm{test}}}\sum_i\mathbf{1}\{\arg\max_c(Wz_k^\ell(x_i)+b)_c=y_i\}.
-\]
+$$
 
-Каузальность — activation patching. Донор \(x_s\) и хозяин \(x_t\), \(y_s\neq y_t\). На слое \(\ell\) в прогоне хозяина активации по индексам \(I_k\) копируются с донора, хвост сети без изменений. Flip — доля пар, где \(\arg\max\) стал как у донора:
+Каузальность — activation patching. Донор $x_s$ и хозяин $x_t$, $y_s\neq y_t$. На слое $\ell$ в прогоне хозяина активации по индексам $I_k$ копируются с донора, хвост сети без изменений. Flip — доля пар, где $\arg\max$ стал как у донора:
 
-\[
+$$
 \mathrm{flip}_k^\ell=\frac{1}{n_{\mathrm{pairs}}}\sum\mathbf{1}\{\arg\max\tilde f_{\ell,k}(x_t\leftarrow x_s)=\arg\max f(x_s)\}.
-\]
+$$
 
-В основных прогонах \(n_{\mathrm{pairs}}=40\): это знак эффекта, не оценка с ImageNet-ошибкой. Sanity: подмена всей карты / всего CLS на последнем слое должна давать flip \(=1\). Иначе сломан код, а не гипотеза.
+В основных прогонах $n_{\mathrm{pairs}}=40$: это знак эффекта, не оценка с ImageNet-ошибкой. Sanity: подмена всей карты / всего CLS на последнем слое должна давать flip $=1$. Иначе сломан код, а не гипотеза.
 
-Grad-CAM на CNN к предсказанному классу \(\hat y\): вес канала — средний пространственный градиент логита, карта \(L=\mathrm{ReLU}(\sum_c\alpha_c a_c)\). В опыте B object/background берутся как top/bottom 25% этой карты, а не энергии.
+Grad-CAM на CNN к предсказанному классу $\hat y$: вес канала — средний пространственный градиент логита, карта $L=\mathrm{ReLU}(\sum_c\alpha_c a_c)$. В опыте B object/background берутся как top/bottom 25% этой карты, а не энергии.
 
 ---
 
@@ -101,14 +101,14 @@ python viz_regions.py --ckpt ./ckpts/cifar_vit.pt --cifar-dir ../data --index 12
 }
 ```
 
-У `background` и `random` в `causal` flip тоже \(\approx 0.05\) на всех слоях.
+У `background` и `random` в `causal` flip тоже ≈ 0.05 на всех слоях.
 
-| \(k\) | зонд, слой 12 | flip, слой 12 | flip, слои 1–8 |
+| k | зонд, слой 12 | flip, слой 12 | flip, слои 1–8 |
 |---|---|---|---|
-| CLS | 0.745 | **1.00** (с слоя 10) | \(\le 0.30\) |
-| object | 0.609 | 0.05 | \(\approx 0.05\) |
-| background | 0.580 | 0.05 | \(\approx 0.05\) |
-| random | 0.635 | 0.05 | \(\approx 0.05\) |
+| CLS | 0.745 | **1.00** (с слоя 10) | ≤ 0.30 |
+| object | 0.609 | 0.05 | ≈ 0.05 |
+| background | 0.580 | 0.05 | ≈ 0.05 |
+| random | 0.635 | 0.05 | ≈ 0.05 |
 
 Chance 0.10. Зонд выше chance везде к концу; патч object/bg/random не переключает класс; CLS становится ручкой только поздно.
 
@@ -159,7 +159,7 @@ Probe Acc / patch flip:
 
 ### ResNet-18, Grad-CAM (опыт B)
 
-Тот же протокол, \(I_k\) из Grad-CAM к предсказанному классу, не из энергии.
+Тот же протокол, $I_k$ из Grad-CAM к предсказанному классу, не из энергии.
 
 ```bash
 cd causal_neq_cnn
@@ -206,7 +206,7 @@ python sweep_frac.py --ckpt ./ckpts/cifar_resnet18.pt --cifar-dir ../data --map 
 
 Появится `results/cifar_resnet_frac_energy.json`, `cifar_resnet_frac_cam.json` и `figures/cnn_frac_sweep_energy.png`, `cnn_frac_sweep_cam.png`. В JSON массив `by_layer[site].curves[kind][]` с полями `frac`, `k`, `flip`; порог в `threshold_flip_ge_0.5`.
 
-Flip при **frac = 0.5** (\(n_{\mathrm{pairs}}=40\)):
+Flip при **frac = 0.5** ($n_{\mathrm{pairs}}=40$):
 
 | stage | Grad-CAM object | energy object | random |
 |---|---|---|---|
@@ -215,7 +215,7 @@ Flip при **frac = 0.5** (\(n_{\mathrm{pairs}}=40\)):
 | L3 | **0.90** | **0.30** | 0.55 |
 | L4 | **1.00** | **1.00** | **0.85** |
 
-При 25% на L4 по-прежнему \(\approx 0.13\). Порог flip \(\ge 0.5\): CAM L3 с 0.40, energy L3 с 0.55; L4 оба с 0.35 (k = 6 из 16).
+При 25% на L4 по-прежнему ≈ 0.13. Порог flip ≥ 0.5: CAM L3 с 0.40, energy L3 с 0.55; L4 оба с 0.35 (k = 6 из 16).
 
 ---
 
@@ -228,7 +228,7 @@ Flip при **frac = 0.5** (\(n_{\mathrm{pairs}}=40\)):
 2. Adebayo, J., Gilmer, J., Muelly, M., Goodfellow, I., Hardt, M., Kim, B. *Sanity Checks for Saliency Maps.* NeurIPS, 2018.
 3. Chefer, H., Gur, S., Wolf, L. *Transformer Interpretability Beyond Attention Visualization.* ICCV, 2021. Также: *Generic Attention-model Explainability for Interpreting Bi-Modal and Encoder-Decoder Transformers.* ICCV, 2021.
 4. Chou, E., Tramèr, F., Pellegrino, G. *SentiNet: Detecting Localized Universal Attacks Against Deep Learning Systems.* IEEE SPW, 2020. arXiv:1812.00292.
-5. Dhillon, G. S., Azizan, N., Papailiopoulos, D., et al. *Stochastic Activation Pruning for Robust Adversarial Defense.* ICLR, 2018. (SAP; prune с \(p\propto |h_j|\).)
+5. Dhillon, G. S., Azizan, N., Papailiopoulos, D., et al. *Stochastic Activation Pruning for Robust Adversarial Defense.* ICLR, 2018. (SAP; prune с $p\propto |h_j|$.)
 6. Dosovitskiy, A., Beyer, L., Kolesnikov, A., et al. *An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale.* ICLR, 2021.
 7. Elazar, Y., Ravfogel, S., Jacovi, A., Goldberg, Y. *Amnesic Probing: Behavioral Explanation with Amnesic Counterfactuals.* TACL, 2021.
 8. Geiger, A., Lu, H., Icard, T., Potts, C. *Causal Abstractions of Neural Networks.* NeurIPS, 2021.
@@ -238,7 +238,7 @@ Flip при **frac = 0.5** (\(n_{\mathrm{pairs}}=40\)):
 12. Kutluozen, N., Internò, C., Klindt, D. *Is a Linear Probe Evidence of a Linear Representation?* arXiv:2610.22655, 2026.
 13. Leavitt, M. L., Morcos, A. S. *Selectivity Considered Harmful: Evaluating the Causal Impact of Class Selectivity in DNNs.* ICLR, 2021.
 14. Madry, A., Makelov, A., Schmidt, L., Tsipras, D., Vladu, A. *Towards Deep Learning Models Resistant to Adversarial Attacks.* ICLR, 2018.
-15. Mu, N., et al. *Robust Self-Attention (RSA).* UDL, 2021. (маска внимания по \(\ell_2\)-выбросу токена.)
+15. Mu, N., et al. *Robust Self-Attention (RSA).* UDL, 2021. (маска внимания по $\ell_2$-выбросу токена.)
 16. Prasanth, K. *Decodable Is Not Necessarily Used: Probe Regularization Controls the Causal Relevance of Belief-State Representations in Transformers.* NeurIPS 2026 GlobalSouthAI Workshop. Не main NeurIPS 2025.
 17. Radford, A., Kim, J. W., Hallacy, C., et al. *Learning Transferable Visual Models From Natural Language Supervision.* ICML, 2021. (CLIP; zero-shot прогон был, в презентацию не вошёл.)
 18. Selvaraju, R. R., Cogswell, M., Das, A., Vedantam, R., Parikh, D., Batra, D. *Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization.* ICCV, 2017.
