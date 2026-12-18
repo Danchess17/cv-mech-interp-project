@@ -1,0 +1,11 @@
+{
+  "n": 40,
+  "clean_correct": 40,
+  "typo_wrote_wrong_class": 0.9,
+  "restore_object_class": {
+    "cls_last": 1.0,
+    "object_last": 0.1,
+    "all_last": 1.0
+  },
+  "note": "Cheap overlay, not head-circuit paper. Restore = patch clean tokens into typo image at last layer."
+}

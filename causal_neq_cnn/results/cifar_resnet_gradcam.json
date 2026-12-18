@@ -1,0 +1,205 @@
+{
+  "ckpt_acc": 0.929,
+  "frac": 0.25,
+  "n_pairs": 40,
+  "cam_target": "predicted class",
+  "overlap_jaccard_energy_vs_cam": {
+    "layer1": 0.20027158035146816,
+    "layer2": 0.2046785974585105,
+    "layer3": 0.20054220742552384,
+    "layer4": 0.7382539682539683
+  },
+  "probe_cam_object": {
+    "layer1": 0.4000000059604645,
+    "layer2": 0.6549999713897705,
+    "layer3": 0.8924999833106995,
+    "layer4": 0.9300000071525574
+  },
+  "probe_cam_background": {
+    "layer1": 0.30250000953674316,
+    "layer2": 0.4074999988079071,
+    "layer3": 0.5475000143051147,
+    "layer4": 0.862500011920929
+  },
+  "patch": {
+    "cam_object": {
+      "layer1": {
+        "logit_diff": -9.179212081432343,
+        "flip": 0.025,
+        "changed": 0.05
+      },
+      "layer2": {
+        "logit_diff": -8.14039613008499,
+        "flip": 0.025,
+        "changed": 0.025
+      },
+      "layer3": {
+        "logit_diff": -4.005292904376984,
+        "flip": 0.125,
+        "changed": 0.15
+      },
+      "layer4": {
+        "logit_diff": -2.27790624499321,
+        "flip": 0.125,
+        "changed": 0.125
+      }
+    },
+    "cam_background": {
+      "layer1": {
+        "logit_diff": -4.84069691002369,
+        "flip": 0.15,
+        "changed": 0.25
+      },
+      "layer2": {
+        "logit_diff": -8.43736864924431,
+        "flip": 0.025,
+        "changed": 0.15
+      },
+      "layer3": {
+        "logit_diff": -6.984754157066345,
+        "flip": 0.05,
+        "changed": 0.1
+      },
+      "layer4": {
+        "logit_diff": -5.933043724298477,
+        "flip": 0.025,
+        "changed": 0.025
+      }
+    },
+    "energy_object": {
+      "layer1": {
+        "logit_diff": -6.896866253018379,
+        "flip": 0.025,
+        "changed": 0.125
+      },
+      "layer2": {
+        "logit_diff": -8.099043595790864,
+        "flip": 0.025,
+        "changed": 0.1
+      },
+      "layer3": {
+        "logit_diff": -7.286354678869247,
+        "flip": 0.0,
+        "changed": 0.0
+      },
+      "layer4": {
+        "logit_diff": -2.27790624499321,
+        "flip": 0.125,
+        "changed": 0.125
+      }
+    },
+    "random": {
+      "layer1": {
+        "logit_diff": -9.184277492761613,
+        "flip": 0.0,
+        "changed": 0.025
+      },
+      "layer2": {
+        "logit_diff": -8.918431133031845,
+        "flip": 0.0,
+        "changed": 0.025
+      },
+      "layer3": {
+        "logit_diff": -6.777004426717758,
+        "flip": 0.075,
+        "changed": 0.1
+      },
+      "layer4": {
+        "logit_diff": -4.527190470695496,
+        "flip": 0.0,
+        "changed": 0.0
+      }
+    }
+  },
+  "ablate": {
+    "cam_object": {
+      "layer1": {
+        "logit_diff": -2.5796108871698378,
+        "flip": 0.7875,
+        "changed": 0.2125
+      },
+      "layer2": {
+        "logit_diff": -3.2685656040906905,
+        "flip": 0.7875,
+        "changed": 0.2125
+      },
+      "layer3": {
+        "logit_diff": -2.5161862879991532,
+        "flip": 0.8375,
+        "changed": 0.1625
+      },
+      "layer4": {
+        "logit_diff": -3.5743832349777223,
+        "flip": 0.9875,
+        "changed": 0.0125
+      }
+    },
+    "cam_background": {
+      "layer1": {
+        "logit_diff": -2.357228100299835,
+        "flip": 0.8,
+        "changed": 0.2
+      },
+      "layer2": {
+        "logit_diff": -0.22962306141853334,
+        "flip": 0.95,
+        "changed": 0.05
+      },
+      "layer3": {
+        "logit_diff": 0.504762065410614,
+        "flip": 0.9875,
+        "changed": 0.0125
+      },
+      "layer4": {
+        "logit_diff": -1.6062778294086457,
+        "flip": 1.0,
+        "changed": 0.0
+      }
+    },
+    "energy_object": {
+      "layer1": {
+        "logit_diff": -3.067500850558281,
+        "flip": 0.775,
+        "changed": 0.225
+      },
+      "layer2": {
+        "logit_diff": -1.5363211065530777,
+        "flip": 0.8625,
+        "changed": 0.1375
+      },
+      "layer3": {
+        "logit_diff": -0.8948908686637879,
+        "flip": 0.9375,
+        "changed": 0.0625
+      },
+      "layer4": {
+        "logit_diff": -3.4799715757369993,
+        "flip": 1.0,
+        "changed": 0.0
+      }
+    },
+    "random": {
+      "layer1": {
+        "logit_diff": -0.8423535615205765,
+        "flip": 0.9375,
+        "changed": 0.0625
+      },
+      "layer2": {
+        "logit_diff": -0.48108531832695006,
+        "flip": 0.9875,
+        "changed": 0.0125
+      },
+      "layer3": {
+        "logit_diff": 0.1512815147638321,
+        "flip": 0.9875,
+        "changed": 0.0125
+      },
+      "layer4": {
+        "logit_diff": -2.6608542770147325,
+        "flip": 1.0,
+        "changed": 0.0
+      }
+    }
+  },
+  "notes": "I_k = top-frac Grad-CAM of predicted class vs energy vs random. Same verbs as analyze.py."
+}

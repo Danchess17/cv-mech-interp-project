@@ -1,0 +1,461 @@
+{
+  "task": "cifar_resnet18",
+  "acc": 0.929,
+  "frac": 0.25,
+  "n_pairs": 40,
+  "sites": [
+    "layer1",
+    "layer2",
+    "layer3",
+    "layer4",
+    "gap"
+  ],
+  "probes": {
+    "gap_pool": {
+      "layer1": 0.3630000054836273,
+      "layer2": 0.574999988079071,
+      "layer3": 0.824999988079071,
+      "layer4": 0.9319999814033508,
+      "gap": 0.9359999895095825
+    },
+    "object": {
+      "layer1": 0.3610000014305115,
+      "layer2": 0.5460000038146973,
+      "layer3": 0.8090000152587891,
+      "layer4": 0.9369999766349792
+    },
+    "background": {
+      "layer1": 0.34599998593330383,
+      "layer2": 0.5210000276565552,
+      "layer3": 0.7059999704360962,
+      "layer4": 0.906000018119812
+    },
+    "random": {
+      "layer1": 0.3479999899864197,
+      "layer2": 0.5370000004768372,
+      "layer3": 0.7680000066757202,
+      "layer4": 0.9190000295639038
+    }
+  },
+  "patch": {
+    "object": {
+      "layer1": {
+        "logit_diff": -6.896866253018379,
+        "flip": 0.025,
+        "changed": 0.125
+      },
+      "layer2": {
+        "logit_diff": -8.099043595790864,
+        "flip": 0.025,
+        "changed": 0.1
+      },
+      "layer3": {
+        "logit_diff": -7.286354678869247,
+        "flip": 0.0,
+        "changed": 0.0
+      },
+      "layer4": {
+        "logit_diff": -2.27790624499321,
+        "flip": 0.125,
+        "changed": 0.125
+      }
+    },
+    "background": {
+      "layer1": {
+        "logit_diff": -9.737331640720367,
+        "flip": 0.025,
+        "changed": 0.05
+      },
+      "layer2": {
+        "logit_diff": -8.529049289226531,
+        "flip": 0.0,
+        "changed": 0.05
+      },
+      "layer3": {
+        "logit_diff": -4.826144862174988,
+        "flip": 0.125,
+        "changed": 0.15
+      },
+      "layer4": {
+        "logit_diff": -5.933043724298477,
+        "flip": 0.025,
+        "changed": 0.025
+      }
+    },
+    "random": {
+      "layer1": {
+        "logit_diff": -8.935415244102478,
+        "flip": 0.0,
+        "changed": 0.05
+      },
+      "layer2": {
+        "logit_diff": -8.774021703004838,
+        "flip": 0.025,
+        "changed": 0.05
+      },
+      "layer3": {
+        "logit_diff": -7.147615146636963,
+        "flip": 0.05,
+        "changed": 0.075
+      },
+      "layer4": {
+        "logit_diff": -4.158811640739441,
+        "flip": 0.05,
+        "changed": 0.05
+      }
+    },
+    "all": {
+      "layer1": {
+        "logit_diff": 14.068725228309631,
+        "flip": 1.0,
+        "changed": 1.0
+      },
+      "layer2": {
+        "logit_diff": 14.068725228309631,
+        "flip": 1.0,
+        "changed": 1.0
+      },
+      "layer3": {
+        "logit_diff": 14.068725228309631,
+        "flip": 1.0,
+        "changed": 1.0
+      },
+      "layer4": {
+        "logit_diff": 14.068725228309631,
+        "flip": 1.0,
+        "changed": 1.0
+      }
+    },
+    "gap": {
+      "gap": {
+        "logit_diff": 14.068725228309631,
+        "flip": 1.0,
+        "changed": 1.0
+      }
+    }
+  },
+  "ablate": {
+    "object": {
+      "layer1": {
+        "logit_diff": -3.067500850558281,
+        "flip": 0.225,
+        "changed": 0.225
+      },
+      "layer2": {
+        "logit_diff": -1.5363211065530777,
+        "flip": 0.1375,
+        "changed": 0.1375
+      },
+      "layer3": {
+        "logit_diff": -0.8948908686637879,
+        "flip": 0.0625,
+        "changed": 0.0625
+      },
+      "layer4": {
+        "logit_diff": -3.4799715757369993,
+        "flip": 0.0,
+        "changed": 0.0
+      }
+    },
+    "background": {
+      "layer1": {
+        "logit_diff": -0.605573695898056,
+        "flip": 0.025,
+        "changed": 0.025
+      },
+      "layer2": {
+        "logit_diff": -0.5193017512559891,
+        "flip": 0.0375,
+        "changed": 0.0375
+      },
+      "layer3": {
+        "logit_diff": -0.12508227825164794,
+        "flip": 0.0,
+        "changed": 0.0
+      },
+      "layer4": {
+        "logit_diff": -1.7326683104038239,
+        "flip": 0.0,
+        "changed": 0.0
+      }
+    },
+    "random": {
+      "layer1": {
+        "logit_diff": -0.7202796339988708,
+        "flip": 0.05,
+        "changed": 0.05
+      },
+      "layer2": {
+        "logit_diff": -0.48566276729106905,
+        "flip": 0.05,
+        "changed": 0.05
+      },
+      "layer3": {
+        "logit_diff": 0.11301701068878174,
+        "flip": 0.0125,
+        "changed": 0.0125
+      },
+      "layer4": {
+        "logit_diff": -2.6219441533088683,
+        "flip": 0.0,
+        "changed": 0.0
+      }
+    },
+    "gap": {
+      "gap": {
+        "logit_diff": -10.425212210416793,
+        "flip": 0.85,
+        "changed": 0.85
+      }
+    }
+  },
+  "leavitt": {
+    "cells": [
+      "hi_sel_hi_mag",
+      "hi_sel_lo_mag",
+      "lo_sel_hi_mag",
+      "lo_sel_lo_mag"
+    ],
+    "probe": {
+      "layer1": {
+        "hi_sel_hi_mag": 0.296999990940094,
+        "hi_sel_lo_mag": 0.2770000100135803,
+        "lo_sel_hi_mag": 0.3059999942779541,
+        "lo_sel_lo_mag": 0.2630000114440918
+      },
+      "layer2": {
+        "hi_sel_hi_mag": 0.4749999940395355,
+        "hi_sel_lo_mag": 0.42100000381469727,
+        "lo_sel_hi_mag": 0.460999995470047,
+        "lo_sel_lo_mag": 0.49000000953674316
+      },
+      "layer3": {
+        "hi_sel_hi_mag": 0.7229999899864197,
+        "hi_sel_lo_mag": 0.7400000095367432,
+        "lo_sel_hi_mag": 0.6909999847412109,
+        "lo_sel_lo_mag": 0.7229999899864197
+      },
+      "layer4": {
+        "hi_sel_hi_mag": 0.9300000071525574,
+        "hi_sel_lo_mag": 0.9300000071525574,
+        "lo_sel_hi_mag": 0.9350000023841858,
+        "lo_sel_lo_mag": 0.9319999814033508
+      }
+    },
+    "patch": {
+      "layer1": {
+        "hi_sel_hi_mag": {
+          "logit_diff": -2.5924686513841153,
+          "flip": 0.15,
+          "changed": 0.475
+        },
+        "hi_sel_lo_mag": {
+          "logit_diff": -10.253875654935836,
+          "flip": 0.0,
+          "changed": 0.0
+        },
+        "lo_sel_hi_mag": {
+          "logit_diff": -5.24149551615119,
+          "flip": 0.1,
+          "changed": 0.2
+        },
+        "lo_sel_lo_mag": {
+          "logit_diff": -10.131249314546585,
+          "flip": 0.0,
+          "changed": 0.025
+        }
+      },
+      "layer2": {
+        "hi_sel_hi_mag": {
+          "logit_diff": -7.278362405300141,
+          "flip": 0.0,
+          "changed": 0.1
+        },
+        "hi_sel_lo_mag": {
+          "logit_diff": -9.50791984796524,
+          "flip": 0.025,
+          "changed": 0.025
+        },
+        "lo_sel_hi_mag": {
+          "logit_diff": -6.1046277463436125,
+          "flip": 0.075,
+          "changed": 0.2
+        },
+        "lo_sel_lo_mag": {
+          "logit_diff": -9.93975955247879,
+          "flip": 0.0,
+          "changed": 0.025
+        }
+      },
+      "layer3": {
+        "hi_sel_hi_mag": {
+          "logit_diff": -5.1337116956710815,
+          "flip": 0.175,
+          "changed": 0.175
+        },
+        "hi_sel_lo_mag": {
+          "logit_diff": -8.9044584274292,
+          "flip": 0.025,
+          "changed": 0.075
+        },
+        "lo_sel_hi_mag": {
+          "logit_diff": -6.307526886463165,
+          "flip": 0.075,
+          "changed": 0.1
+        },
+        "lo_sel_lo_mag": {
+          "logit_diff": -8.428818958997727,
+          "flip": 0.025,
+          "changed": 0.05
+        }
+      },
+      "layer4": {
+        "hi_sel_hi_mag": {
+          "logit_diff": -1.6845158100128175,
+          "flip": 0.275,
+          "changed": 0.275
+        },
+        "hi_sel_lo_mag": {
+          "logit_diff": -5.364200729131698,
+          "flip": 0.025,
+          "changed": 0.025
+        },
+        "lo_sel_hi_mag": {
+          "logit_diff": -2.484353947639465,
+          "flip": 0.175,
+          "changed": 0.175
+        },
+        "lo_sel_lo_mag": {
+          "logit_diff": -7.527189522981644,
+          "flip": 0.0,
+          "changed": 0.0
+        }
+      }
+    },
+    "ablate": {
+      "layer1": {
+        "hi_sel_hi_mag": {
+          "logit_diff": -6.1522024273872375,
+          "flip": 0.6,
+          "changed": 0.6
+        },
+        "hi_sel_lo_mag": {
+          "logit_diff": -0.37831970751285554,
+          "flip": 0.025,
+          "changed": 0.025
+        },
+        "lo_sel_hi_mag": {
+          "logit_diff": -4.286579293012619,
+          "flip": 0.45,
+          "changed": 0.45
+        },
+        "lo_sel_lo_mag": {
+          "logit_diff": -0.04705883264541626,
+          "flip": 0.0125,
+          "changed": 0.0125
+        }
+      },
+      "layer2": {
+        "hi_sel_hi_mag": {
+          "logit_diff": -3.978778877854347,
+          "flip": 0.325,
+          "changed": 0.325
+        },
+        "hi_sel_lo_mag": {
+          "logit_diff": -0.6082944422960281,
+          "flip": 0.05,
+          "changed": 0.05
+        },
+        "lo_sel_hi_mag": {
+          "logit_diff": -3.730854606628418,
+          "flip": 0.2625,
+          "changed": 0.2625
+        },
+        "lo_sel_lo_mag": {
+          "logit_diff": -0.732835653424263,
+          "flip": 0.0625,
+          "changed": 0.0625
+        }
+      },
+      "layer3": {
+        "hi_sel_hi_mag": {
+          "logit_diff": -1.081490334868431,
+          "flip": 0.0875,
+          "changed": 0.0875
+        },
+        "hi_sel_lo_mag": {
+          "logit_diff": 0.0576917827129364,
+          "flip": 0.05,
+          "changed": 0.05
+        },
+        "lo_sel_hi_mag": {
+          "logit_diff": -0.975407338142395,
+          "flip": 0.1125,
+          "changed": 0.1125
+        },
+        "lo_sel_lo_mag": {
+          "logit_diff": -0.18163719177246093,
+          "flip": 0.0125,
+          "changed": 0.0125
+        }
+      },
+      "layer4": {
+        "hi_sel_hi_mag": {
+          "logit_diff": -3.5499561429023743,
+          "flip": 0.05,
+          "changed": 0.05
+        },
+        "hi_sel_lo_mag": {
+          "logit_diff": -1.4288782060146332,
+          "flip": 0.0125,
+          "changed": 0.0125
+        },
+        "lo_sel_hi_mag": {
+          "logit_diff": -3.956349918246269,
+          "flip": 0.075,
+          "changed": 0.075
+        },
+        "lo_sel_lo_mag": {
+          "logit_diff": -1.4900276362895966,
+          "flip": 0.0,
+          "changed": 0.0
+        }
+      }
+    },
+    "n_channels": {
+      "layer1": {
+        "hi_sel_hi_mag": 16,
+        "hi_sel_lo_mag": 16,
+        "lo_sel_hi_mag": 16,
+        "lo_sel_lo_mag": 16
+      },
+      "layer2": {
+        "hi_sel_hi_mag": 32,
+        "hi_sel_lo_mag": 32,
+        "lo_sel_hi_mag": 32,
+        "lo_sel_lo_mag": 32
+      },
+      "layer3": {
+        "hi_sel_hi_mag": 64,
+        "hi_sel_lo_mag": 64,
+        "lo_sel_hi_mag": 64,
+        "lo_sel_lo_mag": 64
+      },
+      "layer4": {
+        "hi_sel_hi_mag": 128,
+        "hi_sel_lo_mag": 128,
+        "lo_sel_hi_mag": 128,
+        "lo_sel_lo_mag": 128
+      }
+    }
+  },
+  "hypotheses": {
+    "H1": "spatial/GAP probe high but object/bg patch flip low (decode \u2260 causal on CNN)",
+    "H2": "GAP vector is the CLS analogue: patching GAP flips; earlier spatial object does not",
+    "H3": "mid-layer object spatial is causal (CNN version of Huang H3)",
+    "H4": "ablation \u2260 activation patching on the same units (Leavitt only zeroed)",
+    "H5": "selectivity\u00d7magnitude: hi_sel_hi_mag more causal than hi_sel_lo_mag (Leavitt on CIFAR ResNet-18)",
+    "H6": "random spatial \u2248 object spatial (control: energy/Grad-CAM proxy is not special)"
+  },
+  "object_definition": "top-frac spatial cells by mean |activation| (energy), not Grad-CAM"
+}
